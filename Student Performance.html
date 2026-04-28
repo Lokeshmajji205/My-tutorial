@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Performance Tracker</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 30px; background-color: #f9f9f9; }
+        .container { max-width: 500px; background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin: auto; }
+        h2 { color: #2c3e50; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        ul { list-style-type: none; padding: 0; }
+        li { 
+            background: #e8f5e9; 
+            margin: 10px 0; 
+            padding: 12px; 
+            border-left: 5px solid #4caf50; 
+            border-radius: 4px;
+            font-weight: bold;
+            color: #2e7d32;
+            display: flex;
+            justify-content: space-between;
+        }
+        .note { font-size: 0.9em; color: #666; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>High Performers (Avg ≥ 90)</h2>
+    <ul id="high-performer-list">
+        </ul>
+    <p class="note">Note: Logic filters for students with an average mark of 90 or above.</p>
+</div>
+
+<script>
+    const students = [
+        { name: "Alice", scores: [90, 85, 92] },
+        { name: "Bob", scores: [75, 80, 85] },
+        { name: "Charlie", scores: [90, 95, 85] },
+        { name: "Jack", scores: [100, 100, 100] }
+    ];
+
+    const listElement = document.getElementById('high-performer-list');
+
+    // Filter and display logic
+    students.forEach(student => {
+        // Calculate average
+        const sum = student.scores.reduce((acc, curr) => acc + curr, 0);
+        const average = sum / student.scores.length;
+
+        // Condition for High Performance
+        if (average >= 90) {
+            const li = document.createElement('li');
+            li.innerHTML = `
+                <span>${student.name}</span>
+                <span>Avg: ${average.toFixed(1)}</span>
+            `;
+            listElement.appendChild(li);
+        }
+    });
+
+    // Fallback if no students meet the criteria
+    if (listElement.children.length === 0) {
+        listElement.innerHTML = "<li>No high-performing students found.</li>";
+    }
+</script>
+
+</body>
+</html>

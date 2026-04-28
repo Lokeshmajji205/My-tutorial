@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Reduce Example</title>
+</head>
+<body>
+
+<h2>Difference using Reduce</h2>
+
+<input type="text" id="ip" placeholder="Enter numbers separated by space">
+<button onclick="myCampus()">Calculate</button>
+<p id="output"></p>
+
+<script>
+function subofArray(total, num) {
+    return total - num;
+}
+
+function myCampus() {
+    let arr = document.getElementById("ip").value.split(' ').map(Number);
+    let result = arr.reduce(subofArray);
+    document.getElementById("output").innerHTML = result;
+}
+</script>
+
+</body>
+</html>

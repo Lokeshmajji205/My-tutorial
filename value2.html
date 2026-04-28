@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body>
+<form action="">
+  <input type="text" placeholder="Enter number of lines"><br>
+  <input type="button" value="Start Now" onclick="test()">
+</form>
+<script>
+ function test(){
+    var n = 3;
+    var res;
+    for(let i=0; i<n; i++)
+    alert(res);
+}
+</script>
+<script>
+  window.test = function() {
+    var inputVal = document.querySelector('input[type="text"]').value;
+    var n = parseInt(inputVal);
+    if (isNaN(n)) {
+        alert("Please enter a valid number");
+        return;
+    }
+    var finalOutput = "";
+    for (let i = 1; i <= n; i++) {
+        let dots = "";
+        for (let j = 0; j < i; j++) {
+            dots += ".";
+        }
+        finalOutput += dots + "\n";
+    }
+    alert(finalOutput);
+  };
+</script>
+</body>
+</html>

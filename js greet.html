@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Execution Example</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+        }
+        h1 {
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        #message {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        button {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px;
+        }
+        button:hover {
+            background: #ff5252;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+    <h1>✨ Enhanced JavaScript Execution Example ✨</h1>
+    
+    <div id="message">Click the button to get your greeting! 👋</div>
+    
+    <div style="text-align: center;">
+        <button onclick="greet()">Say Hello!</button>
+        <button onclick="randomGreeting()">Surprise Me! 🎲</button>
+        <button onclick="clearMessage()">Clear</button>
+    </div>
+
+    <script>
+        // Enhanced greeting function with visual feedback
+        function greet() {
+            const message = document.getElementById('message');
+            const greetings = [
+                'Have a fantastic day!!! 🌟',
+                'Hope your day is amazing! 🚀',
+                'Wishing you all the best! 💫',
+                'Make today awesome! 🔥',
+                'You got this! 💪'
+            ];
+            
+            const randomGreeting = greetings[Math.floor(Math.random() * greetings.length)];
+            message.innerHTML = `<strong>${randomGreeting}</strong>`;
+            message.style.background = 'rgba(46, 204, 113, 0.3)';
+            
+            // Console log for developers
+            console.log('Greeting displayed:', randomGreeting);
+            
+            // Visual animation
+            message.style.transform = 'scale(1.05)';
+            setTimeout(() => {
+                message.style.transform = 'scale(1)';
+            }, 200);
+        }
+        
+        // Random greeting generator
+        function randomGreeting() {
+            const funGreetings = [
+                'You are a coding superstar! 🌟',
+                'Keep shining bright! ✨',
+                'The force is strong with you! ⚡',
+                'Level up your day! 🎮',
+                'You rock! 🤘'
+            ];
+            
+            const message = document.getElementById('message');
+            message.textContent = funGreetings[Math.floor(Math.random() * funGreetings.length)];
+            console.log('Fun greeting activated!');
+        }
+        
+        // Clear message function
+        function clearMessage() {
+            document.getElementById('message').textContent = 'Click the button to get your greeting! 👋';
+            document.getElementById('message').style.background = 'rgba(255,255,255,0.1)';
+        }
+        
+        // Auto-greet on page load
+        window.onload = function() {
+            console.log('Page loaded! Ready for greetings! 🎉');
+            setTimeout(greet, 500); // Auto greet after 0.5 seconds
+        };
+    </script>
+</body>
+</html>

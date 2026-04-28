@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" height="100%">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centered Student Stats</title>
+    <style>
+   
+        body { 
+            font-family: 'Segoe UI', sans-serif; 
+            background-color: #f0f2f5; 
+            margin: 0;
+            display: flex;          
+            justify-content: center; 
+            align-items: center;     
+            min-height: 100vh;      
+        }
+        .card { 
+            background: white; 
+            padding: 25px; 
+            border-radius: 12px; 
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1); 
+            width: 100%;
+            max-width: 350px; 
+            text-align: center;     
+        }
+
+        h2 { color: #1a73e8; margin-bottom: 20px; }
+
+        .student-name { 
+            padding: 12px; 
+            margin: 8px 0; 
+            background: #e1f5fe; 
+            border-radius: 8px; 
+            color: #01579b;
+            font-weight: 600;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>High Performers</h2>
+        <div id="results">
+            </div>
+    </div>
+
+    <script>
+        const students = [
+            { name: "Alice", scores: [90, 85, 92] },
+            { name: "Bob", scores: [75, 80, 85] },
+            { name: "Charlie", scores: [90, 95, 85] },
+            { name: "Jack", scores: [100, 100, 100] }
+        ];
+
+        const studentAverages = students.map(student => {
+            const sum = student.scores.reduce((acc, score) => acc + score, 0);
+            return { name: student.name, average: sum / student.scores.length };
+        });
+
+        const highPerformers = studentAverages.filter(s => s.average >= 90);
+        const container = document.getElementById('results');
+        
+        highPerformers.forEach(student => {
+            const div = document.createElement('div');
+            div.className = 'student-name';
+            div.textContent = ${student.name} (${student.average.toFixed(1)});
+            container.appendChild(div);
+        });
+    </script>
+
+</body>
+</html>

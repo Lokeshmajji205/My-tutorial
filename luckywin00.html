@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prize Game</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light p-5">
+
+    <div class="card mx-auto shadow" style="max-width: 400px;">
+        <div class="card-body text-center">
+            <h3>Guess & Win!</h3>
+            <p>Guess a number between 1 and 50</p>
+            
+            <h4 class="text-primary">Prize: $<span id="money">1000</span></h4>
+            
+            <input type="number" id="guess" class="form-control my-3" placeholder="Enter number...">
+            <button class="btn btn-success w-100" id="btn" onclick="play()">Submit Guess</button>
+            
+            <div id="msg" class="mt-3 fw-bold"></div>
+            
+            <button class="btn btn-link d-none" id="retry" onclick="location.reload()">Reset Game</button>
+        </div>
+    </div>
+
+    <script>
+        // Setup game variables on load
+        let target = Math.floor(Math.random() * 50) + 1;
+        let prize = 1000;
+
+        function play() {
+            let input = document.getElementById("guess");
+            let userGuess = parseInt(input.value);
+            let msg = document.getElementById("msg");
+            let moneyDisp = document.getElementById("money");
+
+            if (userGuess === target) {
+                msg.innerHTML = "🏆 You won $" + prize + "!";
+                msg.className = "mt-3 text-success fw-bold";
+                end();
+            } else {
+                // Wrong guess: reduce prize
+                prize -= 100;
+                moneyDisp.innerHTML = prize;
+
+                if (prize <= 0) {
+                    msg.innerHTML = "Game Over! It was " + target;
+                    msg.className = "mt-3 text-danger fw-bold";
+                    end();
+                } else {
+                    // Give hint
+                    msg.innerHTML = userGuess < target ? "Try BIGGER" : "Try SMALLER";
+                    msg.className = "mt-3 text-warning fw-bold";
+                }
+            }
+            input.value = ""; // clear input
+        }
+
+        function end() {
+            document.getElementById("btn").disabled = true;
+            document.getElementById("retry").classList.remove("d-none");
+        }
+    </script>
+
+</body>
+</html>

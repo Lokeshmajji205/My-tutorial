@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>It your Birthday </title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      margin: 0;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 2.5rem;
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      max-width: 400px;
+      width: 100%;
+    }
+
+    h1 {
+      margin: 0 0 1.5rem;
+      font-size: 1.5rem;
+      color: #333;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      color: #555;
+      text-align: left;
+    }
+
+    input[type="date"] {
+      width: 100%;
+      padding: 12px;
+      font-size: 1rem;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      transition: border-color 0.2s;
+    }
+
+    input[type="date"]:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: white;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    .output {
+      margin-top: 1.5rem;
+      padding: 1.25rem;
+      font-size: 1.25rem;
+      border-radius: 8px;
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .output.nice {
+      background: #d4edda;
+      color: #155724;
+    }
+
+    .output.tease {
+      background: #fff3cd;
+      color: #856404;
+    }
+
+    .output:empty {
+      display: none;
+    }
+
+    .age-info {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🎂 Birthday Message Generator</h1>
+    
+    <label for="birthday">Your Birthday</label>
+    <input type="date" id="birthday">
+    
+    <button id="generate-btn">Get Your Message</button>
+    
+    <div class="output" id="output"></div>
+    <div class="age-info" id="age-info"></div>
+  </div>
+
+  <script>
+    const messages = {
+      nice: [
+        "You're absolutely amazing! ✨",
+        "The world is better with you in it! 🌟",
+        "Stay awesome and keep shining! 💫",
+        "You're a gift to everyone around you! 🎁",
+        "Wishing you all the happiness! 🎉"
+      ],
+      tease: [
+        "Another year wiser... supposedly 😄",
+        "You don't look a day over fabulous! 😏",
+        "Aging like fine wine... or cheese 🧀",
+        "Your friend is clearly the cool one 😎",
+        "Happy birthday, I guess! 🎈"
+      ]
+    };
+
+    function calculateAge(birthday) {
+      const today = new Date();
+      const birthDate = new Date(birthday);
+      let age = today.getFullYear() - birthDate.getFullYear();
+      const monthDiff = today.getMonth() - birthDate.getMonth();
+      
+      if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+        age--;
+      }
+      return age;
+    }
+
+    function isBirthdayToday(birthday) {
+      const today = new Date();
+      const birthDate = new Date(birthday);
+      return today.getMonth() === birthDate.getMonth() && 
+             today.getDate() === birthDate.getDate();
+    }
+
+    function getRandomMessage(type) {
+      const arr = messages[type];
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function showMessage() {
+      const birthday = document.getElementById('birthday').value;
+      const output = document.getElementById('output');
+      const ageInfo = document.getElementById('age-info');
+
+      if (!birthday) {
+        output.textContent = "Please select a date first! 📅";
+        output.className = "output tease";
+        ageInfo.textContent = "";
+        return;
+      }
+
+      const type = Math.random() < 0.5 ? 'nice' : 'tease';
+      const message = getRandomMessage(type);
+      
+      output.textContent = message;
+      output.className = `output ${type}`;
+
+      const age = calculateAge(birthday);
+      if (isBirthdayToday(birthday)) {
+        ageInfo.textContent = `🎉 Happy ${age}th birthday TODAY! 🎉`;
+      } else {
+        ageInfo.textContent = `You are ${age} years old`;
+      }
+    }
+
+    document.getElementById('generate-btn').addEventListener('click', showMessage);
+    document.getElementById('birthday').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') showMessage();
+    });
+  </script>
+</body>
+</html>

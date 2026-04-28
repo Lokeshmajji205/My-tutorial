@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dynamic Flower Table</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            display: flex;
+            justify-content: center;
+            padding-top: 50px;
+            background-color: #f4f4f9;
+        }
+        table {
+            border-collapse: collapse;
+            width: 50%;
+            background: white;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #4CAF50;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+    </style>
+</head>
+<body>
+    <table id="flowerTable">
+        <thead>
+            <tr>
+                <th>Flower</th>
+                <th>Color</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody">
+            </tbody>
+    </table>
+    <script>
+        const flowers = [
+            { flower: "Rose", color: "Red" },
+            { flower: "Jasmine", color: "White" },
+            { flower: "Marigold", color: "Yellow" },
+            { flower: "Lavender", color: "Purple" }
+        ];
+        const tableBody = document.getElementById('tableBody');
+        const tableRows = flowers.map(item => `
+            <tr>
+                <td>${item.flower}</td>
+                <td>${item.color}</td>
+            </tr>
+        `).join('');
+        tableBody.innerHTML = tableRows;
+    </script>
+</body>
+</html>

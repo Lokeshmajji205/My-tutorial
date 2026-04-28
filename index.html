@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>M. Lokesh Static Website Hub</title>
+  <style>
+    :root {
+      --ink: #172026;
+      --muted: #62717c;
+      --paper: #fbfcf8;
+      --panel: #ffffff;
+      --line: #dfe6df;
+      --teal: #0f766e;
+      --coral: #c2410c;
+      --gold: #b7791f;
+      --blue: #2563eb;
+      --shadow: 0 18px 50px rgba(23, 32, 38, 0.12);
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(180deg, rgba(15, 118, 110, 0.08), transparent 420px),
+        var(--paper);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(251, 252, 248, 0.92);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 210px;
+      text-decoration: none;
+      font-weight: 800;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: var(--teal);
+      color: #fff;
+      font-size: 18px;
+      letter-spacing: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-links a {
+      padding: 8px 11px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      border-radius: 8px;
+    }
+
+    .nav-links a:hover {
+      background: #eef6f3;
+      color: var(--teal);
+    }
+
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 22px 56px;
+    }
+
+    .hero {
+      min-height: calc(100vh - 82px);
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(320px, 0.98fr);
+      align-items: center;
+      gap: 36px;
+      padding: 28px 0 48px;
+    }
+
+    .hero-copy {
+      max-width: 650px;
+    }
+
+    .eyebrow {
+      color: var(--coral);
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin: 0 0 12px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(42px, 8vw, 82px);
+      line-height: 0.95;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      margin: 20px 0 0;
+      color: var(--muted);
+      max-width: 620px;
+      font-size: 18px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 26px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 16px;
+      border: 1px solid var(--ink);
+      border-radius: 8px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .button.secondary {
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .hero-media {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 190px 150px 190px;
+      gap: 12px;
+      min-height: 550px;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      background: #e9eee9;
+    }
+
+    .hero-media img:first-child {
+      grid-column: 1 / -1;
+    }
+
+    .hero-media img:nth-child(2) {
+      grid-row: span 2;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: -28px 0 44px;
+    }
+
+    .stat {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 10px 24px rgba(23, 32, 38, 0.06);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 30px;
+      line-height: 1;
+      color: var(--teal);
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .section {
+      padding: 34px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: end;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(26px, 4vw, 42px);
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    .section-head p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      max-width: 620px;
+    }
+
+    .tracks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .track {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-height: 320px;
+      padding: 18px;
+      border-radius: var(--radius);
+      color: #fff;
+      text-decoration: none;
+      background: var(--teal);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .track:nth-child(2) {
+      background: var(--coral);
+    }
+
+    .track:nth-child(3) {
+      background: var(--blue);
+    }
+
+    .track img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 6px;
+      filter: saturate(0.95);
+    }
+
+    .track h3 {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.1;
+    }
+
+    .track p {
+      margin: 0;
+      opacity: 0.88;
+    }
+
+    .tools {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .control-panel {
+      position: sticky;
+      top: 84px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 10px 24px rgba(23, 32, 38, 0.06);
+    }
+
+    .search {
+      width: 100%;
+      height: 44px;
+      padding: 10px 12px;
+      border: 1px solid #cbd6cc;
+      border-radius: 8px;
+      font: inherit;
+      outline: none;
+    }
+
+    .search:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+
+    .filters {
+      display: grid;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .filter {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #f7f9f3;
+      color: var(--ink);
+      cursor: pointer;
+      padding: 10px 12px;
+      text-align: left;
+      font: inherit;
+      font-weight: 800;
+    }
+
+    .filter.active,
+    .filter:hover {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .file-card {
+      min-height: 164px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      text-decoration: none;
+      box-shadow: 0 10px 24px rgba(23, 32, 38, 0.05);
+    }
+
+    .file-card:hover {
+      border-color: var(--teal);
+      transform: translateY(-2px);
+      transition: 0.18s ease;
+    }
+
+    .file-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: start;
+    }
+
+    .file-card h3 {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.2;
+      word-break: break-word;
+    }
+
+    .badge {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      min-height: 25px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: #edf5f1;
+      color: var(--teal);
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .file-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .meta {
+      margin-top: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      color: #71808a;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .assets-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .asset {
+      display: block;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      text-decoration: none;
+      box-shadow: 0 10px 24px rgba(23, 32, 38, 0.05);
+    }
+
+    .asset img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+      background: #e8eee9;
+    }
+
+    .asset span {
+      display: block;
+      padding: 10px 12px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+      overflow-wrap: anywhere;
+    }
+
+    .code-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .empty {
+      display: none;
+      padding: 22px;
+      border: 1px dashed #b9c7be;
+      border-radius: var(--radius);
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 22px 36px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 980px) {
+      .hero,
+      .tools {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .hero-media {
+        min-height: 420px;
+      }
+
+      .control-panel {
+        position: static;
+      }
+
+      .stats,
+      .tracks,
+      .assets-grid,
+      .code-list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .nav-links {
+        justify-content: flex-start;
+      }
+
+      .hero-media {
+        grid-template-rows: 140px 120px 140px;
+        min-height: 400px;
+      }
+
+      .stats,
+      .tracks,
+      .card-grid,
+      .assets-grid,
+      .code-list {
+        grid-template-columns: 1fr;
+      }
+
+      .section-head {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#top">
+        <span class="brand-mark">ML</span>
+        <span>M. Lokesh Hub</span>
+      </a>
+      <div class="nav-links">
+        <a href="#tracks">Tracks</a>
+        <a href="#files">Files</a>
+        <a href="#assets">Images</a>
+        <a href="#code">Code</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Static website for this folder</p>
+        <h1 id="page-title">All your web practice in one place.</h1>
+        <p class="lead">This hub organizes every HTML exercise, CSS experiment, Bootstrap page, JavaScript mini app, image asset, and code file from this folder into a clean static website.</p>
+        <div class="hero-actions">
+          <a class="button" href="#files">Browse files</a>
+          <a class="button secondary" href="main-page.html">Open old hub</a>
+        </div>
+      </div>
+      <div class="hero-media" aria-label="Project image preview">
+        <img src="html_concept.png" alt="HTML concept preview">
+        <img src="css_concept.png" alt="CSS concept preview">
+        <img src="bootstrap_concept.png" alt="Bootstrap concept preview">
+        <img src="anime.webp" alt="Visual asset preview">
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Folder summary">
+      <div class="stat"><strong id="htmlCount">0</strong><span>HTML pages</span></div>
+      <div class="stat"><strong id="imageCount">0</strong><span>Image assets</span></div>
+      <div class="stat"><strong id="codeCount">0</strong><span>Code and style files</span></div>
+      <div class="stat"><strong id="totalCount">0</strong><span>Total indexed files</span></div>
+    </section>
+
+    <section class="section" id="tracks">
+      <div class="section-head">
+        <div>
+          <h2>Learning Tracks</h2>
+          <p>Start with the main subject pages, then jump into the smaller examples below.</p>
+        </div>
+      </div>
+      <div class="tracks">
+        <a class="track" href="html page.html">
+          <img src="html.webp" alt="HTML track">
+          <h3>HTML Foundation</h3>
+          <p>Forms, lists, tables, document structure, and page basics.</p>
+        </a>
+        <a class="track" href="css page.html">
+          <img src="css.webp" alt="CSS track">
+          <h3>CSS Styling</h3>
+          <p>Selectors, tables, transitions, layouts, text effects, and visual polish.</p>
+        </a>
+        <a class="track" href="bootstrap page.html">
+          <img src="bs.jpg" alt="Bootstrap track">
+          <h3>Bootstrap UI</h3>
+          <p>Cards, accordions, tables, layout utilities, and ready-made components.</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" id="files">
+      <div class="section-head">
+        <div>
+          <h2>All Pages</h2>
+          <p>Search or filter the folder. Each card opens the original file in this same directory.</p>
+        </div>
+      </div>
+      <div class="tools">
+        <aside class="control-panel" aria-label="File controls">
+          <input class="search" id="search" type="search" placeholder="Search files..." aria-label="Search files">
+          <div class="filters" id="filters"></div>
+        </aside>
+        <div>
+          <div class="card-grid" id="fileGrid"></div>
+          <div class="empty" id="emptyState">No files match that search.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="assets">
+      <div class="section-head">
+        <div>
+          <h2>Image Assets</h2>
+          <p>Visual files used across the folder, collected as a quick gallery.</p>
+        </div>
+      </div>
+      <div class="assets-grid" id="assetGrid"></div>
+    </section>
+
+    <section class="section" id="code">
+      <div class="section-head">
+        <div>
+          <h2>Code And Styles</h2>
+          <p>Non-HTML files found in the folder.</p>
+        </div>
+      </div>
+      <div class="code-list" id="codeGrid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Static folder website generated for D:\html &amp; css. Open any card to view the original work.
+  </footer>
+
+  <script>
+    const files = [
+      { name: "!D!DOCTYPE.html", title: "Registration Form", type: "html", category: "HTML", size: "1.8 KB", date: "2026-04-17" },
+      { name: ".Description List.html", title: "Description List", type: "html", category: "HTML", size: "391 B", date: "2026-04-20" },
+      { name: "A-F FIles.html", title: "Accordion & Flush Files", type: "html", category: "Bootstrap", size: "5.8 KB", date: "2026-04-20" },
+      { name: "ageCalcuater.html", title: "Age Calculator", type: "html", category: "JavaScript", size: "558 B", date: "2026-04-23" },
+      { name: "Animation.html", title: "Animation", type: "html", category: "CSS", size: "438 B", date: "2026-04-20" },
+      { name: "arraydecleration.html", title: "Array Declaration", type: "html", category: "JavaScript", size: "425 B", date: "2026-04-21" },
+      { name: "assignment1.html", title: "Bootstrap Assignment", type: "html", category: "Bootstrap", size: "3.9 KB", date: "2026-04-18" },
+      { name: "Background.html", title: "Background Example", type: "html", category: "CSS", size: "480 B", date: "2026-04-20" },
+      { name: "Birthday.html", title: "Birthday", type: "html", category: "JavaScript", size: "688 B", date: "2026-04-21" },
+      { name: "birthday02.html", title: "Birthday Page", type: "html", category: "JavaScript", size: "5.1 KB", date: "2026-04-21" },
+      { name: "boost.html", title: "Bootstrap Intro", type: "html", category: "Bootstrap", size: "948 B", date: "2026-04-18" },
+      { name: "bootcard.html", title: "Account Settings Card", type: "html", category: "Bootstrap", size: "3.8 KB", date: "2026-04-28" },
+      { name: "Bootstrap FIle.html", title: "Bootstrap Layout Example", type: "html", category: "Bootstrap", size: "4.4 KB", date: "2026-04-20" },
+      { name: "bootstrap page.html", title: "Bootstrap Page", type: "html", category: "Bootstrap", size: "2.2 KB", date: "2026-04-20" },
+      { name: "Bootstrap Table.html", title: "Bootstrap Table", type: "html", category: "Bootstrap", size: "1.4 KB", date: "2026-04-20" },
+      { name: "Bootstrap text-bg.html", title: "Bootstrap Text And Background", type: "html", category: "Bootstrap", size: "1.8 KB", date: "2026-04-20" },
+      { name: "calculater.html", title: "JS Calculator App", type: "html", category: "JavaScript", size: "1.5 KB", date: "2026-04-28" },
+      { name: "C-C.html", title: "Card & Carousel Files", type: "html", category: "Bootstrap", size: "2.7 KB", date: "2026-04-20" },
+      { name: "Centered Student Stats.html", title: "Centered Student Stats", type: "html", category: "JavaScript", size: "2.2 KB", date: "2026-04-23" },
+      { name: "consoloString.html", title: "Sort Words", type: "html", category: "JavaScript", size: "522 B", date: "2026-04-21" },
+      { name: "const students.html", title: "Const Students", type: "html", category: "JavaScript", size: "353 B", date: "2026-04-23" },
+      { name: "CSS CS.html", title: "CSS Class Selector", type: "html", category: "CSS", size: "396 B", date: "2026-04-20" },
+      { name: "CSS Details.html", title: "CSS Details", type: "html", category: "CSS", size: "1.8 KB", date: "2026-04-20" },
+      { name: "CSS Div Ex.html", title: "Div Class Example", type: "html", category: "CSS", size: "1.7 KB", date: "2026-04-20" },
+      { name: "CSS DS.html", title: "CSS Descendant Selector", type: "html", category: "CSS", size: "330 B", date: "2026-04-20" },
+      { name: "css page.html", title: "CSS Page", type: "html", category: "CSS", size: "1.0 KB", date: "2026-04-20" },
+      { name: "CSS Style.html", title: "CSS Style", type: "html", category: "CSS", size: "543 B", date: "2026-04-20" },
+      { name: "CSS Table.html", title: "CSS Table Example", type: "html", category: "CSS", size: "832 B", date: "2026-04-20" },
+      { name: "CSS Text to perform.html", title: "Text To Perform", type: "html", category: "CSS", size: "1.2 KB", date: "2026-04-20" },
+      { name: "CSS Transition.html", title: "CSS Transition Example", type: "html", category: "CSS", size: "506 B", date: "2026-04-20" },
+      { name: "css1.html", title: "CSS Practice 1", type: "html", category: "CSS", size: "237 B", date: "2026-04-18" },
+      { name: "css360.html", title: "CSS Internal", type: "html", category: "CSS", size: "404 B", date: "2026-04-17" },
+      { name: "cssname.html", title: "CSS Name Example", type: "html", category: "CSS", size: "547 B", date: "2026-04-28" },
+      { name: "div.html", title: "Div Example", type: "html", category: "HTML", size: "251 B", date: "2026-04-17" },
+      { name: "DL-D.html", title: "Description List Demo", type: "html", category: "HTML", size: "2.1 KB", date: "2026-04-20" },
+      { name: "DynamicTextStyle.html", title: "Dynamic Text Styler", type: "html", category: "JavaScript", size: "7.2 KB", date: "2026-04-22" },
+      { name: "html page.html", title: "HTML Page", type: "html", category: "HTML", size: "687 B", date: "2026-04-20" },
+      { name: "js greet.html", title: "JavaScript Execution Example", type: "html", category: "JavaScript", size: "3.9 KB", date: "2026-04-22" },
+      { name: "List styling.html", title: "List Styling", type: "html", category: "CSS", size: "909 B", date: "2026-04-17" },
+      { name: "luckywin00.html", title: "Prize Game", type: "html", category: "JavaScript", size: "2.3 KB", date: "2026-04-21" },
+      { name: "main-page.html", title: "Previous Learning Hub", type: "html", category: "Main", size: "9.7 KB", date: "2026-04-20" },
+      { name: "map.html", title: "Map Example", type: "html", category: "JavaScript", size: "466 B", date: "2026-04-23" },
+      { name: "mean&median.html", title: "Mean And Median", type: "html", category: "JavaScript", size: "1.1 KB", date: "2026-04-23" },
+      { name: "Meta Refresh.html", title: "Meta Refresh", type: "html", category: "HTML", size: "249 B", date: "2026-04-20" },
+      { name: "name.html", title: "Addition Example", type: "html", category: "JavaScript", size: "479 B", date: "2026-04-20" },
+      { name: "Recrusion.html", title: "Recursive Sum", type: "html", category: "JavaScript", size: "679 B", date: "2026-04-20" },
+      { name: "reduce02.html", title: "Reduce Example 2", type: "html", category: "JavaScript", size: "467 B", date: "2026-04-23" },
+      { name: "reduceEg.html", title: "Reduce Example", type: "html", category: "JavaScript", size: "587 B", date: "2026-04-23" },
+      { name: "regis.html", title: "Registration Form", type: "html", category: "Forms", size: "1.5 KB", date: "2026-04-17" },
+      { name: "Registration form.html", title: "Form Applications", type: "html", category: "Forms", size: "2.6 KB", date: "2026-04-20" },
+      { name: "rose02.html", title: "Bordered Table On Click", type: "html", category: "Tables", size: "2.2 KB", date: "2026-04-21" },
+      { name: "roses.html", title: "Dynamic Flower Table", type: "html", category: "Tables", size: "1.7 KB", date: "2026-04-21" },
+      { name: "square.html", title: "Square Fit Calculator", type: "html", category: "JavaScript", size: "876 B", date: "2026-04-20" },
+      { name: "star.html", title: "Display Star Pattern", type: "html", category: "JavaScript", size: "1.0 KB", date: "2026-04-20" },
+      { name: "Student Performance.html", title: "Student Performance Tracker", type: "html", category: "JavaScript", size: "2.3 KB", date: "2026-04-23" },
+      { name: "table.html", title: "Table Form", type: "html", category: "Tables", size: "3.2 KB", date: "2026-04-18" },
+      { name: "table2.html", title: "CSS Table 2", type: "html", category: "Tables", size: "470 B", date: "2026-04-18" },
+      { name: "table3.html", title: "CSS Table 3", type: "html", category: "Tables", size: "587 B", date: "2026-04-18" },
+      { name: "table4.html", title: "Table Generator", type: "html", category: "Tables", size: "764 B", date: "2026-04-28" },
+      { name: "Text.html", title: "Display Input", type: "html", category: "JavaScript", size: "658 B", date: "2026-04-20" },
+      { name: "Un(Order) list.html", title: "Ordered And Unordered Lists", type: "html", category: "HTML", size: "656 B", date: "2026-04-20" },
+      { name: "value.html", title: "Value Example", type: "html", category: "JavaScript", size: "500 B", date: "2026-04-20" },
+      { name: "value2.html", title: "Value Example 2", type: "html", category: "JavaScript", size: "820 B", date: "2026-04-20" },
+      { name: "var VS let.html", title: "Var Vs Let", type: "html", category: "JavaScript", size: "425 B", date: "2026-04-28" },
+      { name: "wt external.html", title: "Age Validation Form", type: "html", category: "Forms", size: "1.1 KB", date: "2025-07-18" }
+    ];
+
+    const assets = [
+      "anime.webp", "bootstrap_concept.png", "bs.jpg", "cat.webp", "crop.webp", "crops-2.webp",
+      "cse.webp", "csit.webp", "css.webp", "css_concept.png", "ece.webp", "eee.webp",
+      "facebook.jpg", "haa.webp", "hi.webp", "html.webp", "html_concept.png",
+      "IMG-20241214-WA0011.jpg", "insta.jpg", "Mahabharat.webp", "ph.webp",
+      "running.gif", "uno.webp", "x.jpg"
+    ];
+
+    const codeFiles = [
+      { name: "3d backend.java", title: "3D Backend Java", type: "java", category: "Code", size: "4.9 KB", date: "2026-04-06" },
+      { name: "import 3d.py", title: "Import 3D Python", type: "py", category: "Code", size: "4.0 KB", date: "2026-04-06" },
+      { name: "lnit.css", title: "External Stylesheet", type: "css", category: "Style", size: "30.6 KB", date: "2026-02-27" },
+      { name: "Untitled-1.pl", title: "Perl Practice File", type: "pl", category: "Code", size: "304 B", date: "2025-10-18" }
+    ];
+
+    const categories = ["All", "Main", "HTML", "CSS", "Bootstrap", "JavaScript", "Forms", "Tables"];
+    let activeCategory = "All";
+
+    const fileGrid = document.getElementById("fileGrid");
+    const assetGrid = document.getElementById("assetGrid");
+    const codeGrid = document.getElementById("codeGrid");
+    const filters = document.getElementById("filters");
+    const search = document.getElementById("search");
+    const emptyState = document.getElementById("emptyState");
+
+    function fileDescription(file) {
+      const text = {
+        Main: "Main navigation page for your learning work.",
+        HTML: "HTML structure and basic page-building exercise.",
+        CSS: "Styling, selector, layout, animation, or text-design practice.",
+        Bootstrap: "Bootstrap component, layout, utility, or assignment page.",
+        JavaScript: "Interactive browser logic or JavaScript concept practice.",
+        Forms: "Input, validation, registration, or form layout exercise.",
+        Tables: "Table layout, styling, dynamic rows, or data display exercise."
+      };
+      return text[file.category] || "Folder file.";
+    }
+
+    function fileUrl(name) {
+      return encodeURIComponent(name);
+    }
+
+    function renderFilters() {
+      filters.innerHTML = categories.map(category => (
+        `<button class="filter ${category === activeCategory ? "active" : ""}" type="button" data-category="${category}">${category}</button>`
+      )).join("");
+
+      filters.querySelectorAll("button").forEach(button => {
+        button.addEventListener("click", () => {
+          activeCategory = button.dataset.category;
+          renderFilters();
+          renderFiles();
+        });
+      });
+    }
+
+    function renderFiles() {
+      const query = search.value.trim().toLowerCase();
+      const visible = files.filter(file => {
+        const matchesCategory = activeCategory === "All" || file.category === activeCategory;
+        const haystack = `${file.name} ${file.title} ${file.category}`.toLowerCase();
+        return matchesCategory && haystack.includes(query);
+      });
+
+      fileGrid.innerHTML = visible.map(file => `
+        <a class="file-card" href="${fileUrl(file.name)}">
+          <div class="file-top">
+            <h3>${file.title}</h3>
+            <span class="badge">${file.category}</span>
+          </div>
+          <p>${fileDescription(file)}</p>
+          <div class="meta">
+            <span>${file.name}</span>
+            <span>${file.size}</span>
+            <span>${file.date}</span>
+          </div>
+        </a>
+      `).join("");
+
+      emptyState.style.display = visible.length ? "none" : "block";
+    }
+
+    function renderAssets() {
+      assetGrid.innerHTML = assets.map(name => `
+        <a class="asset" href="${fileUrl(name)}">
+          <img src="${fileUrl(name)}" alt="${name}">
+          <span>${name}</span>
+        </a>
+      `).join("");
+    }
+
+    function renderCode() {
+      codeGrid.innerHTML = codeFiles.map(file => `
+        <a class="file-card" href="${fileUrl(file.name)}">
+          <div class="file-top">
+            <h3>${file.title}</h3>
+            <span class="badge">${file.type}</span>
+          </div>
+          <p>${file.type === "css" ? "Shared stylesheet used by existing practice pages." : "Programming practice file stored with the website work."}</p>
+          <div class="meta">
+            <span>${file.name}</span>
+            <span>${file.size}</span>
+            <span>${file.date}</span>
+          </div>
+        </a>
+      `).join("");
+    }
+
+    function renderStats() {
+      document.getElementById("htmlCount").textContent = files.length;
+      document.getElementById("imageCount").textContent = assets.length;
+      document.getElementById("codeCount").textContent = codeFiles.length;
+      document.getElementById("totalCount").textContent = files.length + assets.length + codeFiles.length;
+    }
+
+    search.addEventListener("input", renderFiles);
+    renderStats();
+    renderFilters();
+    renderFiles();
+    renderAssets();
+    renderCode();
+  </script>
+</body>
+</html>

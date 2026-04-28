@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Table Generator</title>
+</head>
+<body>
+
+    <div>
+        <form>
+            <input type="text" id="ip" placeholder="Enter number of rows">
+<input type="button" value="Create Table" onclick="test()">
+        </form>
+    </div>
+            
+    <div id="op"></div>
+
+    <script>
+        function test() {
+            var n = Number(document.getElementById("ip").value);
+            var res = "<table border='1'><tr><th>Serial No.</th></tr>";
+
+            for (var i = 1; i <= n; i++) {
+                res = res + "<tr><td>" + i + "</td></tr>";
+            }
+            res = res + "</table>";
+            document.getElementById("op").innerHTML = res;
+        }
+    </script>
+
+</body>
+</html>

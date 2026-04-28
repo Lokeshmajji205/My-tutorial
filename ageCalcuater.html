@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+</head>
+<body>
+    <h1>age calculation</h1>
+    <input type="text" id="ip" placeholder="Enter ages separated by space">
+    <button onclick="testfunction()">Click now!</button>
+    <p id="res"></p>
+
+    <script>
+    function testfunction() {
+        var l = document.getElementById("ip").value.split(' ').map(Number);
+        var result = l.find(checkage);
+        document.getElementById("res").innerHTML = result;
+    }
+    function checkage(age) { return age > 18; }
+    </script>
+</body>
+</html>

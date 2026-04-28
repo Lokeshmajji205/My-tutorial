@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Addition Example</title>
+</head>
+<body>
+    <form>
+        <input type="text" id="userInput" placeholder="Enter a number">
+        <button type="button" onclick="calculate()">Add 10</button>
+    </form>
+
+    <script>
+        function calculate() {
+            let x = document.getElementById('userInput').value;
+            let result = Number(x) + 10;
+            alert(result);
+        }
+    </script>
+</body>
+</html>

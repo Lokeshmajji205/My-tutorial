@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <input type="date" id="birthday" placeholder="Enter Birthday">
+  <button onclick="showMessage()">Get Message</button>
+  <p id="output"></p>
+
+  <script>
+    const nice  = ["u r great", "You're amazing!", "You're awesome!", "Stay blessed!"];
+    const tease = ["ur friend is great", "lol happy bday i guess", "another year older 😄"];
+
+    function showMessage() {
+      const arrays = [nice, tease];
+      const chosen = arrays[Math.floor(Math.random() * arrays.length)];
+      const msg    = chosen[Math.floor(Math.random() * chosen.length)];
+      document.getElementById("output").textContent = msg;
+    }
+  </script>
+</body>
+</html>

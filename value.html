@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body>
+<form action="">
+  <input type="text"><br>
+  <input type="button" value="Start Now" onclick="test()">
+</form>
+<script>
+ function test(){
+    var n = 3;
+    var res;
+    for(let i=0; i<n; i++)
+    alert(res);
+}
+</script>
+<script>
+  window.test = function() {
+    var n = 3;
+    var res = document.querySelector('input[type="text"]').value;
+    for(let i = 0; i < n; i++) {
+        alert(res);
+    }
+  };
+</script>
+</body>
+</html>

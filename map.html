@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+</head>
+<body>
+    <h1>iterating over a map</h1>
+    <button onclick="map()">Click now!</button>
+    <p id="output"></p>
+
+    <script>
+function map() {
+const userNames = ['tina', 'danny', 'mark'];
+const display = userNames.map(item => {return '<li>' + item + '</li>';});
+const render = '<ul>' + display.join('') + '</ul>';
+document.getElementById('output').innerHTML = render;
+}
+    </script>
+</body>
+</html>

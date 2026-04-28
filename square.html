@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Square Fit Calculator</title>
+</head>
+<body>
+
+    <div>
+        <form>
+            <label>Base of Triangle:</label>
+            <input type="number" id="baseInput" placeholder="Enter base length">
+            <input type="button" value="How many squares" onclick="calculateSquares()">
+        </form>
+    </div>
+
+    <div id="result"></div>
+    <script>
+        function calculateSquares() {
+            let base = Number(document.getElementById("baseInput").value);
+            
+             let m = Math.floor(base / 2) - 1;
+            let total = 0;
+            if (m > 0) {
+                total = (m * (m + 1)) / 2;
+            }
+            document.getElementById("result").innerHTML = 
+                "Total 2x2 squares: <strong>" + total + "</strong>";
+        }
+    </script>
+
+</body>
+</html>

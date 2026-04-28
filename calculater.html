@@ -1,0 +1,60 @@
+<!doctype html>
+<html>
+<head>
+<title>JS Calculator App</title>
+</head>
+<body>
+
+<div id="calc">
+  <div id="dis">
+    <input id="screen" readonly>
+  </div>
+
+
+  <div id="btn">
+    <button onclick="addToDisplay('1')">1</button>
+    <button onclick="addToDisplay('2')">2</button>
+    <button onclick="addToDisplay('3')">3</button>
+    <button onclick="addToDisplay('-')">-</button>
+
+    <button onclick="addToDisplay('4')">4</button>
+    <button onclick="addToDisplay('5')">5</button>
+    <button onclick="addToDisplay('6')">6</button>
+    <button onclick="addToDisplay('+')">+</button>
+
+    <button onclick="addToDisplay('7')">7</button>
+    <button onclick="addToDisplay('8')">8</button>
+    <button onclick="addToDisplay('9')">9</button>
+    <button onclick="addToDisplay('*')">*</button>
+
+    <button onclick="addToDisplay('0')">0</button>
+    <button onclick="addToDisplay('/')">/</button>
+    <button onclick="addToDisplay('%')">%</button>
+    <button onclick="clearDisplay()">C</button>
+
+    <button onclick="addToDisplay('.')">.</button>
+    <button onclick="calculate()">=</button>
+  </div>
+</div>
+
+<script>
+function addToDisplay(value) {
+  document.getElementById("screen").value += value;
+}
+
+function clearDisplay() {
+  document.getElementById("screen").value = "";
+}
+
+function calculate() {
+  try {
+    document.getElementById("screen").value =
+      eval(document.getElementById("screen").value);
+  } catch {
+    document.getElementById("screen").value = "Error";
+  }
+}
+</script>
+
+</body>
+</html>

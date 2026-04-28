@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Age Validation Form</title>
+</head>
+<body style="font-family: Arial; padding: 20px;">
+
+  <h2 style="color: navy;">User Age Validation</h2>
+
+  <form onsubmit="return validateForm()" style="border: 1px solid gray; padding: 20px; width: 300px;">
+    <label for="age" style="display: block; margin-bottom: 10px;">
+      Enter your Age:
+      <input type="text" id="age" name="age" style="margin-left: 10px; padding: 5px;">
+    </label>
+    <input type="submit" value="Submit" style="padding: 8px 15px; background-color: #4CAF50; color: white; border: none;">
+  </form>
+
+  <p id="error" style="color: red; font-weight: bold;"></p>
+
+  <script>
+    function validateForm() {
+      var age = document.getElementById("age").value;
+      var errorMsg = document.getElementById("error");
+      if (isNaN(age) || age < 1 || age > 150) {
+        errorMsg.innerHTML = "Please enter a valid age between 1 and 150.";
+        return false;
+      } else {
+        errorMsg.innerHTML = "";
+        return true;
+      }
+    }
+  </script>
+
+</body>
+</html>

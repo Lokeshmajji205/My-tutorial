@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Mean and Median</title>
+</head>
+<body>
+
+<h2>Mean and Median Calculator</h2>
+
+<input type="text" id="ip" placeholder="Enter numbers (e.g. 10,20,30)">
+<button onclick="calculate()">Calculate</button>
+
+<p id="mean"></p>
+<p id="median"></p>
+
+<script>
+function calculate() {
+    let arr = document.getElementById("ip").value
+                .split(',')
+                .map(x => Number(x.trim()));
+
+    let validArr = arr.filter(x => !isNaN(x));
+
+    let sum = validArr.reduce((acc, val) => acc + val, 0);
+    let mean = sum / validArr.length;
+
+    let sorted = validArr.slice().sort((a, b) => a - b);
+
+    let median;
+    let mid = Math.floor(sorted.length / 2);
+
+    if (sorted.length % 2 === 0) {
+        median = [sorted[mid - 1], sorted[mid]]
+                 .reduceRight((a, b) => a + b) / 2;
+    } else {
+        median = sorted[mid];
+    }
+
+    document.getElementById("mean").innerHTML = "Mean: " + mean;
+    document.getElementById("median").innerHTML = "Median: " + median;
+}
+</script>
+
+</body>
+</html>

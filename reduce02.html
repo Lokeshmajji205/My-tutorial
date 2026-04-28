@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Reduce Example</title>
+</head>
+<body>
+
+<h2>Difference using Reduce</h2>
+<button onclick="myCampus()">Calculate</button>
+<p id="output"></p>
+
+<script>
+let arr = [175, 50, 25];
+
+function subofArray(total, num) {
+    return total - num;
+}
+
+function myCampus() {
+    let result = arr.reduceRight(subofArray);
+    document.getElementById("output").innerHTML = result;
+}
+</script>
+
+</body>
+</html>
